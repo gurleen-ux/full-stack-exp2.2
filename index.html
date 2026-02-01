@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamic Product Filter</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #74ebd5, #9face6);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 800px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .filter-box {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        select {
+            padding: 8px 12px;
+            font-size: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .card {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h4 {
+            margin: 10px 0 5px;
+            color: #333;
+        }
+
+        .price {
+            color: #2ecc71;
+            font-weight: bold;
+        }
+
+        .category {
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Dynamic Product Filter</h2>
+
+    <div class="filter-box">
+        <label for="filter">Filter by Category: </label>
+        <select id="filter">
+            <option value="all">All</option>
+            <option value="electronics">Electronics</option>
+            <option value="fashion">Fashion</option>
+            <option value="books">Books</option>
+        </select>
+    </div>
+
+    <div class="products" id="productList"></div>
+</div>
+
+<script>
+   
+    const products = [
+        { name: "Smartphone", price: 15000, category: "electronics" },
+        { name: "Laptop", price: 55000, category: "electronics" },
+        { name: "T-Shirt", price: 799, category: "fashion" },
+        { name: "Jeans", price: 1999, category: "fashion" },
+        { name: "JavaScript Book", price: 499, category: "books" },
+        { name: "Data Structures Book", price: 699, category: "books" }
+    ];
+
+    const productList = document.getElementById("productList");
+    const filter = document.getElementById("filter");
+
+
+    function displayProducts(items) {
+        productList.innerHTML = "";
+
+        items.forEach(product => {
+            const card = document.createElement("div");
+            card.className = "card";
+
+            card.innerHTML = `
+                <h4>${product.name}</h4>
+                <div class="price">₹${product.price}</div>
+                <div class="category">${product.category}</div>
+            `;
+
+            productList.appendChild(card);
+        });
+    }
+
+    filter.addEventListener("change", function () {
+        const selected = filter.value;
+
+        if (selected === "all") {
+            displayProducts(products);
+        } else {
+            const filteredProducts = products.filter(
+                product => product.category === selected
+            );
+            displayProducts(filteredProducts);
+        }
+    });
+
+    displayProducts(products);
+</script>
+
+</body>
+</html>
